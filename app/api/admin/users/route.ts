@@ -1,10 +1,12 @@
 import { createClient } from '@supabase/supabase-js'
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
-export async function GET() {
+const ADMIN_EMAIL = 'catanduvamdfecommerce@gmail.com'
+
+export async function GET(req: NextRequest) {
   try {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -19,6 +21,16 @@ export async function GET() {
         persistSession: false,
       },
     })
+
+    // Só responde para o admin logado
+    const token = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '')
+    if (!token) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+    const { data: authData, error: authError } = await supabaseAdmin.auth.getUser(token)
+    if (authError || authData?.user?.email !== ADMIN_EMAIL) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
 
     const { data, error } = await supabaseAdmin
       .from('subscriptions')
