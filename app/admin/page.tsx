@@ -49,7 +49,10 @@ export default function AdminPage() {
     const inicioSemana = new Date(agora.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString()
     const inicioMes = new Date(agora.getFullYear(), agora.getMonth(), 1).toISOString()
 
-    const res = await fetch('/api/admin/users')
+    const { data: { session } } = await supabase.auth.getSession()
+const res = await fetch('/api/admin/users', {
+headers: { Authorization: `Bearer ${session?.access_token ?? ''}` },
+})
     const subs = await res.json()
 
     if (!subs || !Array.isArray(subs)) { setLoading(false); return }
