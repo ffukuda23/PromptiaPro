@@ -176,7 +176,7 @@ export default function Home() {
           </span>
           <div className="w-full"><LogoHero /></div>
           <p className="text-lg md:text-xl max-w-xl mx-auto mb-10 font-light leading-relaxed" style={{ color: 'var(--muted)' }}>
-            Automação para Empresários, mais de 5000 prompts profissionais em 22 categorias, Finanças, Vendas, Ecommerce, Marketing. Economize horas e trabalho de funcionários com automação rápida, prática e com custo baixo!
+            Automação para Empresários, mais de 5000 prompts profissionais em 22 categorias, Finanças, Vendas, Ecommerce, Marketing. Economize horas de trabalho de funcionários com automação rápida, prática e com custo baixo!
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
             <Link href="/auth/register" className="px-8 py-4 rounded-xl text-base font-semibold text-white transition-all hover:opacity-90 hover:-translate-y-0.5" style={{ background: 'var(--accent)' }}>
